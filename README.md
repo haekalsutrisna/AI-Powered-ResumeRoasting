@@ -1,36 +1,132 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🔥 Brutal CV Roaster
+
+> An AI-powered CV roasting app that brutally (but constructively) tears apart your resume using Groq's blazing-fast LLM.
+
+## Features
+
+- 🎭 Three roast levels: Mild 😏, Savage 🔥, Nuclear ☢️
+- 🤖 Powered by **Groq + Llama 3 70B**
+- 📊 Structured feedback: verdict, red flags, roast, advice & rating
+- 📋 Copy roast to clipboard
+- ⚡ No database — fully stateless
+- 🚀 Deploys free on Vercel Hobby Plan
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone & Install
+
+```bash
+git clone <your-repo-url>
+cd cvroasting
+npm install
+```
+
+### 2. Set Your Groq API Key
+
+Get a free key at [console.groq.com](https://console.groq.com).
+
+```bash
+cp .env.example .env.local
+# Edit .env.local and set your key:
+# GROQ_API_KEY=gsk_xxxxxxxxxxxxxxxxxxxx
+```
+
+### 3. Run Locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Open http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy to Vercel FREE (Hobby Plan)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Via Vercel Dashboard
 
-## Learn More
+1. Push your repo to GitHub
+2. Go to [vercel.com](https://vercel.com) → **New Project**
+3. Import your GitHub repo
+4. Under **Environment Variables**, add:
+   - `GROQ_API_KEY` = `gsk_xxxxxxxxxxxxxxxxxxxx`
+5. Click **Deploy** — done! 🎉
 
-To learn more about Next.js, take a look at the following resources:
+### Via Vercel CLI
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm i -g vercel
+vercel
+# Follow prompts, then add env var:
+vercel env add GROQ_API_KEY
+vercel --prod
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Example API Request
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+curl -X POST http://localhost:3000/api/roast \
+  -H "Content-Type: application/json" \
+  -d '{
+    "cvText": "John Smith\nSoftware Engineer\n\nEXPERIENCE\nWorked at various companies doing various things.\n\nSKILLS\nJava, etc.",
+    "level": "savage"
+  }'
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Response:**
+
+```json
+{
+  "overall": "This CV reads like it was written during a fire drill...",
+  "redFlags": [
+    "Zero quantifiable achievements",
+    "Vague skill list with no depth",
+    "No contact information provided"
+  ],
+  "roast": "Congratulations, you've somehow made experience sound like a mystery box...",
+  "advice": "Add numbers to your achievements, expand your skills with context...",
+  "rating": 3
+}
+```
+
+---
+
+## Project Structure
+
+```
+/app
+  /api/roast/route.ts   ← API route (Node.js runtime)
+  layout.tsx
+  page.tsx
+  globals.css
+/components
+  RoastCard.tsx
+  Loader.tsx
+/lib
+  groq.ts               ← Groq client (server-side only)
+.env.example
+tailwind.config.ts
+```
+
+## Environment Variables
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `GROQ_API_KEY` | ✅ Yes | Your Groq API key from console.groq.com |
+
+---
+
+## Tech Stack
+
+- **Next.js 14** (App Router)
+- **TypeScript**
+- **Tailwind CSS**
+- **Groq SDK** (`groq-sdk`)
+- **Llama 3 70B** model
+
+## License
+
+MIT
